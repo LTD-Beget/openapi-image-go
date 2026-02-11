@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: API Образов облачных серверов
-  version: v1.0.6
+  version: v1.0.7
 servers:
 - url: https://api.beget.com
 security:
@@ -257,6 +257,9 @@ components:
           - VPS_MIGRATING
           - VPS_UNBLOCKING
           - SERVICE_DISABLED
+          - INVALID_URL
+          - REGION_NOT_FOUND
+          - VALIDATION_ERROR
           format: enum
           type: string
         message:
@@ -302,6 +305,7 @@ components:
         code:
           enum:
           - INTERNAL_ERROR
+          - IMAGE_RESTORING
           format: enum
           type: string
         message:
@@ -630,6 +634,7 @@ components:
           - INTERNAL_ERROR
           - IMAGE_MIGRATING
           - SERVICE_DISABLED
+          - VALIDATION_ERROR
           format: enum
           type: string
         message:
